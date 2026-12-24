@@ -2,13 +2,11 @@
 
 > **Lưu ý:** Đây là **trang web mẫu (demo)** thuộc bộ sản phẩm của **[NK làm web](https://nklamweb.com)**. Toàn bộ thông tin liên hệ (hotline `1900 0000`, email `lienhe@nklamweb.com`), sản phẩm, giá bán, đơn hàng và tài khoản trên website chỉ mang tính chất minh họa.
 
-Website demo trực tuyến: **https://pc-vu-an.nklamweb.com**
-
 ---
 
 ## 1. Tổng quan dự án
 
-**PC Vũ An** là giao diện website bán lẻ máy tính để bàn, PC Gaming, Workstation, Laptop, linh kiện và phụ kiện công nghệ được xây dựng bằng **Next.js (App Router)**, **TypeScript** và **Tailwind CSS v4**. Dự án tối ưu cả trải nghiệm desktop lẫn di động và sẵn sàng xuất tĩnh (**Static Export**) để triển khai miễn phí trên **GitHub Pages**.
+**PC Vũ An** là giao diện website bán lẻ máy tính để bàn, PC Gaming, Workstation, Laptop, linh kiện và phụ kiện công nghệ được xây dựng bằng **Next.js (App Router)**, **TypeScript** và **Tailwind CSS v4**. Giao diện được thiết kế chuẩn responsive, tối ưu trải nghiệm trên cả máy tính lẫn thiết bị di động.
 
 ---
 
@@ -28,22 +26,21 @@ Website demo trực tuyến: **https://pc-vu-an.nklamweb.com**
 | Đăng nhập & Tài khoản | `/dang-nhap`, `/tai-khoan` | Luồng đăng nhập demo, hiển thị avatar 2 ký tự và tên viết tắt trên header. |
 
 Các tính năng dùng chung nổi bật:
-- Thanh thông báo bản quyền demo (`.demo-notice`) cố định trên cùng của mọi trang, dẫn tới **[NK làm web](https://nklamweb.com)**.
-- Header `sticky top-0` với mega menu đồng bộ font **Be Vietnam Pro**, thanh tìm kiếm gợi ý trực tiếp và menu di động dạng ngăn kéo trượt từ bên phải gọn trong một màn hình.
-- Tối ưu ảnh mượt mà với `SmoothImage` (fade-in, lazy-load dưới màn hình đầu, `priority` cho Hero) và hỗ trợ custom image loader khi xuất tĩnh.
+- Thanh thông báo bản quyền demo cố định trên cùng của mọi trang, dẫn tới **[NK làm web](https://nklamweb.com)**.
+- Header cố định (`sticky`) với mega menu đồng bộ font **Be Vietnam Pro**, thanh tìm kiếm gợi ý trực tiếp và menu di động dạng ngăn kéo trượt từ bên phải gọn trong một màn hình.
+- Hiệu ứng chuyển động mượt mà và tối ưu hiển thị hình ảnh (fade-in, lazy-load dưới màn hình đầu, ưu tiên tải ảnh Hero).
 
 ---
 
 ## 3. Công nghệ sử dụng
 
-- **Framework:** Next.js 15.5.7 (App Router)
-- **Ngôn ngữ:** TypeScript 5.8
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`, `tailwind-merge` với cấu hình `extendTailwindMerge`)
+- **Framework:** Next.js 15 (App Router)
+- **Ngôn ngữ:** TypeScript
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`, `tailwind-merge`)
 - **Animation:** `motion` (`motion/react`)
 - **Icons:** `lucide-react`
-- **Fonts:** `Space Grotesk`, `Be Vietnam Pro`, `Inter` (qua `next/font/google`)
+- **Fonts:** `Space Grotesk`, `Be Vietnam Pro`, `Inter`
 - **Lưu trữ phía client:** `localStorage` (giỏ hàng, yêu thích, cấu hình Build PC, trạng thái đăng nhập demo)
-- **Triển khai:** GitHub Actions + GitHub Pages (Static Export)
 
 ---
 
@@ -60,49 +57,15 @@ npm run dev
 ```
 Mở trình duyệt tại `http://localhost:3000`.
 
-### Kiểm tra lint & build tiêu chuẩn
+### Kiểm tra lint & build
 ```bash
 npm run lint
 npm run build
 ```
 
-### Build xuất tĩnh cho GitHub Pages
-```bash
-npm run build:gh-pages
-```
-Lệnh này thiết lập `GITHUB_PAGES=true`, kích hoạt `output: "export"`, `trailingSlash: true` và custom image loader (`lib/image-loader.ts`), sau đó xuất toàn bộ website tĩnh ra thư mục `out/` (kèm `out/CNAME` và `out/.nojekyll`).
-
-> **Ghi chú:** Chế độ `npm run dev` / `npm run build` thông thường **không** bị ảnh hưởng và vẫn giữ nguyên tính năng tối ưu ảnh AVIF/WebP của Next.js.
-
 ---
 
-## 5. Hướng dẫn deploy GitHub Pages & cấu hình Cloudflare DNS
-
-### Bước 1: Bật GitHub Pages trong repository
-1. Push mã nguồn lên nhánh **`main`**.
-2. Vào **Settings → Pages** trên GitHub.
-3. Ở mục **Build and deployment → Source**, chọn **GitHub Actions**.
-4. Workflow `.github/workflows/deploy.yml` sẽ tự động chạy mỗi khi có push lên `main` (đã bật `enablement: true` ở bước `actions/configure-pages@v5`).
-5. Workflow chủ động không dùng `cache: "npm"` để tránh lỗi `Dependencies lock file is not found` khi repository chưa commit `package-lock.json` (tự động dùng `npm ci` nếu có `package-lock.json`, ngược lại dùng `npm install`).
-
-### Bước 2: Cấu hình tên miền tùy chỉnh (`pc-vu-an.nklamweb.com`)
-- File `CNAME` (ở gốc và `public/CNAME`) chứa **tên miền thuần** `pc-vu-an.nklamweb.com` (**không** thêm `https://` vì GitHub Pages chỉ chấp nhận tên miền thuần trong file `CNAME`; giao thức HTTPS được kích hoạt qua tùy chọn **Enforce HTTPS**).
-- Vào **Settings → Pages → Custom domain**, nhập `pc-vu-an.nklamweb.com` và nhấn **Save**.
-
-### Bước 3: Cấu hình DNS trên Cloudflare
-1. Đăng nhập Cloudflare → chọn domain **`nklamweb.com`** → mục **DNS → Records**.
-2. Tạo bản ghi **CNAME**:
-   - **Type:** `CNAME`
-   - **Name:** `pc-vu-an`
-   - **Target:** `<ten-user-hoac-org-github>.github.io`
-   - **Proxy status:** **DNS only (tắt đám mây màu cam)** để GitHub Pages có thể xác thực tên miền và cấp chứng chỉ SSL.
-3. Quay lại **Settings → Pages** trên GitHub, chờ trạng thái **DNS check successful**.
-4. Tích chọn **Enforce HTTPS** để website truy cập an toàn tại `https://pc-vu-an.nklamweb.com`.
-5. *(Tùy chọn)* Sau khi HTTPS hoạt động ổn định, bạn có thể giữ nguyên **DNS only** (khuyến nghị cho GitHub Pages) hoặc bật Proxy kèm chế độ SSL **Full (strict)** trên Cloudflare.
-
----
-
-## 6. Bản quyền & Liên hệ
+## 5. Bản quyền & Liên hệ
 
 Sản phẩm giao diện mẫu thuộc hệ sinh thái **[NK làm web](https://nklamweb.com)** — Thiết kế website chuẩn SEO, tốc độ cao và tối ưu chuyển đổi.
 - Website: [https://nklamweb.com](https://nklamweb.com)
