@@ -1,0 +1,724 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Tracking (Mobile) — PC Vũ An</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101827',
+        'electric-blue': '#1769FF',
+        'cloud-gray': '#F3F5F8',
+        'pure-white': '#FFFFFF',
+        'tech-cyan': '#00C8FF',
+        'violet': '#8B5CF6',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#F59E0B',
+        'on-warning': '#101827',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1769FF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#001849',
+        'light-surface': '#F3F5F8',
+        'light-on-surface': '#101827',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#D1D5DB',
+        'light-outline-variant': '#E5E7EB',
+        'dark-primary': '#1769FF',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#003FA5',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-surface': '#101827',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-container': '#182235',
+        'dark-surface-container-low': '#141C2E',
+        'dark-surface-container-high': '#1F2B42',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#374151',
+        'dark-outline-variant': '#1F2937',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'image-hover': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-electric-blue selection:text-pure-white">
+
+  
+  <!-- =================================================================== -->
+  <!-- TOP UTILITY BAR (Mobile)                                            -->
+  <!-- =================================================================== -->
+  <div id="top" class="bg-deep-navy text-dark-on-surface border-b border-dark-outline-variant">
+    <div class="px-gutter-md h-8 flex items-center justify-between gap-gutter-sm font-label text-label-sm">
+      <span class="inline-flex items-center gap-gutter-xs text-pure-white">
+        <span class="material-symbols-outlined text-tech-cyan text-title-md" aria-hidden="true">call</span>
+        <strong class="tabular-nums">1900 6868</strong>
+      </span>
+      <span class="text-dark-on-surface-variant">Giao nhanh 2H · TP.HCM &amp; Bình Dương</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- STICKY MOBILE HEADER                                                -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-40 bg-pure-white border-b border-light-outline-variant">
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../trang-chu-mobile/TrangChuMobile.html" class="flex items-center gap-gutter-xs shrink-0">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#1769FF"></rect>
+          <path d="M8 10L13.5 22L19 10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M18.5 22L22 12L25 22" stroke="#00C8FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-light-on-surface tracking-tight">PC VŨ AN</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="../tai-khoan-mobile/TrangTaiKhoanMobile.html" aria-label="Tài khoản" class="w-10 h-10 rounded-md inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">person_outline</span>
+        </a>
+        <a href="../dat-hang-mobile/TrangDatHangMobile.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface border border-light-outline text-light-on-surface hover:border-electric-blue transition-colors">
+          <span class="material-symbols-outlined text-title-lg text-dark-primary-container" aria-hidden="true">shopping_cart</span>
+          <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-electric-blue text-pure-white font-label text-label-sm tabular-nums">3</span>
+        </a>
+        <button id="mobile-menu-open-btn" type="button" aria-label="Mở menu danh mục" aria-expanded="false" aria-controls="mobile-drawer-panel" class="w-10 h-10 rounded-md border border-light-outline bg-light-surface inline-flex items-center justify-center text-light-on-surface hover:border-electric-blue transition-colors shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="px-gutter-md pb-gutter-sm relative">
+      <div class="flex items-center rounded border border-light-outline bg-light-surface focus-within:border-electric-blue focus-within:bg-pure-white transition-colors">
+        <input id="main-search-input" type="search" placeholder="Bạn đang tìm sản phẩm nào?" aria-label="Tìm kiếm sản phẩm" autocomplete="off" class="w-full pl-gutter-md pr-gutter-xs py-gutter-xs bg-transparent border-0 text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:ring-0">
+        <button type="button" aria-label="Tìm kiếm" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-electric-blue text-pure-white rounded-r hover:bg-dark-primary-container transition-colors shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+      </div>
+
+      <div id="search-suggestions" hidden class="absolute left-gutter-md right-gutter-md top-full mt-1 bg-pure-white border border-light-outline rounded-md p-gutter-md z-50 shadow-lg">
+        <p class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs">Từ khóa phổ biến</p>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface text-light-on-surface font-body text-label-md">PC Gaming RTX 5060</a>
+          <a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface text-light-on-surface font-body text-label-md">ASUS TUF F16</a>
+          <a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface text-light-on-surface font-body text-label-md">RTX 5070 Ti</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- ANIMATED MOBILE SLIDE-OVER MENU DRAWER                              -->
+  <!-- =================================================================== -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-deep-navy/60 opacity-0 pointer-events-none transition-opacity duration-300 ease-out" aria-hidden="true"></div>
+
+  <aside id="mobile-drawer-panel" aria-label="Menu di động" class="fixed inset-y-0 right-0 z-50 w-80 max-w-[85vw] bg-deep-navy text-dark-on-surface flex flex-col transform translate-x-full transition-transform duration-300 ease-out shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="px-gutter-md py-gutter-md border-b border-dark-outline-variant flex items-center justify-between">
+      <div class="flex items-center gap-gutter-xs">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#1769FF"></rect>
+          <path d="M8 10L13.5 22L19 10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M18.5 22L22 12L25 22" stroke="#00C8FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-md text-pure-white tracking-tight">PC VŨ AN</span>
+      </div>
+      <button id="mobile-menu-close-btn" type="button" aria-label="Đóng menu" class="w-9 h-9 rounded-md border border-dark-outline bg-dark-surface-container inline-flex items-center justify-center text-pure-white hover:border-tech-cyan transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <a href="../build-pc-mobile/CongCuBuildPCMobile.html" class="w-full py-gutter-sm px-gutter-md rounded-md bg-electric-blue text-pure-white font-headline text-label-lg flex items-center justify-center gap-gutter-xs hover:bg-dark-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+        <span>BUILD PC THEO YÊU CẦU</span>
+      </a>
+
+      <nav aria-label="Điều hướng di động" class="flex flex-col divide-y divide-dark-outline-variant">
+        <a href="../trang-chu-mobile/TrangChuMobile.html" class="py-gutter-sm font-body text-title-md text-pure-white flex items-center justify-between">
+          <span>Trang chủ</span>
+          <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Accordion 1: PC Gaming -->
+        <div class="py-gutter-xs">
+          <button type="button" data-mobile-acc="pc-gaming" aria-expanded="false" class="w-full py-gutter-xs font-body text-title-md text-pure-white flex items-center justify-between">
+            <span>PC Gaming</span>
+            <span class="material-symbols-outlined text-title-md text-tech-cyan transition-transform duration-300" aria-hidden="true">expand_more</span>
+          </button>
+          <div data-mobile-acc-panel="pc-gaming" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+            <div class="overflow-hidden">
+              <ul class="pl-gutter-sm pb-gutter-xs flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">PC Gaming RTX 5060 / 5070</a></li>
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">PC Esports 10 – 18 triệu</a></li>
+                <li><a href="../chi-tiet-san-pham-mobile/TrangChiTietSanPhamMobile.html" class="block py-1 hover:text-pure-white">PC Vũ An Glacier White</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2: Laptop -->
+        <div class="py-gutter-xs">
+          <button type="button" data-mobile-acc="laptop" aria-expanded="false" class="w-full py-gutter-xs font-body text-title-md text-pure-white flex items-center justify-between">
+            <span>Laptop chính hãng</span>
+            <span class="material-symbols-outlined text-title-md text-tech-cyan transition-transform duration-300" aria-hidden="true">expand_more</span>
+          </button>
+          <div data-mobile-acc-panel="laptop" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+            <div class="overflow-hidden">
+              <ul class="pl-gutter-sm pb-gutter-xs flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">ASUS TUF &amp; ROG Zephyrus</a></li>
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">ASUS Zenbook OLED</a></li>
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">Lenovo ThinkBook &amp; LOQ</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 3: Linh kiện -->
+        <div class="py-gutter-xs">
+          <button type="button" data-mobile-acc="components" aria-expanded="false" class="w-full py-gutter-xs font-body text-title-md text-pure-white flex items-center justify-between">
+            <span>Linh kiện máy tính</span>
+            <span class="material-symbols-outlined text-title-md text-tech-cyan transition-transform duration-300" aria-hidden="true">expand_more</span>
+          </button>
+          <div data-mobile-acc-panel="components" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+            <div class="overflow-hidden">
+              <ul class="pl-gutter-sm pb-gutter-xs flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">CPU Intel &amp; AMD Ryzen</a></li>
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">VGA GeForce RTX 50 Series</a></li>
+                <li><a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="block py-1 hover:text-pure-white">Mainboard, RAM, SSD &amp; Nguồn</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <a href="../danh-muc-san-pham-mobile/TrangDanhMucSanPhamMobile.html" class="py-gutter-sm font-body text-title-md text-pure-white flex items-center justify-between">
+          <span>Màn hình &amp; Gaming Gear</span>
+          <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../chi-tiet-bai-viet-mobile/TrangChiTietBaiVietMobile.html" class="py-gutter-sm font-body text-title-md text-pure-white flex items-center justify-between">
+          <span>Tin công nghệ</span>
+          <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+
+      <!-- Support Section inside Drawer -->
+      <div class="mt-gutter-sm pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-xs font-label text-label-md text-dark-on-surface-variant">
+        <a href="../tra-cuu-don-hang-mobile/TrangTraCuuDonHangMobile.html" class="py-1 hover:text-pure-white flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-tech-cyan" aria-hidden="true">local_shipping</span>
+          <span>Tra cứu đơn hàng</span>
+        </a>
+        <a href="../bao-hanh-cua-hang-mobile/TrangBaoHanhCuaHangMobile.html" class="py-1 hover:text-pure-white flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-tech-cyan" aria-hidden="true">verified_user</span>
+          <span>Bảo hành &amp; 2 Trụ sở (TP.HCM · Bình Dương)</span>
+        </a>
+        <a href="../huong-dan-mua-hang-mobile/TrangHuongDanMuaHangMobile.html" class="py-1 hover:text-pure-white flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-tech-cyan" aria-hidden="true">credit_score</span>
+          <span>Hướng dẫn mua hàng &amp; Trả góp 0%</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- BREADCRUMB & ORDER LOOKUP SEARCH HEADER                             -->
+    <!-- =================================================================== -->
+    <section id="lookup-section" class="bg-pure-white border-b border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-md">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+          <a href="../trang-chu-mobile/TrangChuMobile.html" class="hover:text-dark-primary-container transition-colors">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-light-on-surface font-medium">Tra cứu đơn hàng</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-md text-light-on-surface tracking-tight">
+              TRA CỨU ĐƠN HÀNG
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Theo dõi trực tiếp trạng thái lắp ráp, kiểm tra kỹ thuật và giao nhận của đơn hàng PC Vũ An.
+            </p>
+          </div>
+
+          <!-- Lookup Form -->
+          <form id="lookup-form" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-end">
+            <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+              <label for="order-code-input" class="font-label text-label-sm text-light-on-surface font-semibold">Mã đơn hàng</label>
+              <input id="order-code-input" type="text" value="#VA-20261223" placeholder="VD: #VA-20261223" class="rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface uppercase tabular-nums focus:border-electric-blue focus:bg-pure-white focus:ring-0">
+            </div>
+            <div class="sm:col-span-4 flex flex-col gap-gutter-xs">
+              <label for="order-phone-input" class="font-label text-label-sm text-light-on-surface font-semibold">Số điện thoại</label>
+              <input id="order-phone-input" type="tel" value="0908 654 321" placeholder="Số điện thoại đặt hàng" class="rounded border border-light-outline bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-electric-blue focus:bg-pure-white focus:ring-0">
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="w-full py-gutter-sm px-gutter-md rounded bg-electric-blue text-pure-white font-headline text-label-lg hover:bg-dark-primary-container transition-colors">
+                TRA CỨU
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sample Order Quick Switcher -->
+        <div class="flex items-center gap-gutter-sm flex-wrap pt-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Đơn hàng gần đây:</span>
+          <button type="button" data-sample-order="VA-20261223" class="sample-order-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-electric-blue text-pure-white font-label text-label-sm font-semibold tabular-nums transition-colors">
+            <span>#VA-20261223 · Đang giao 2H</span>
+          </button>
+          <button type="button" data-sample-order="VA-20261218" class="sample-order-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:border-electric-blue hover:text-light-on-surface font-label text-label-sm tabular-nums transition-colors">
+            <span>#VA-20261218 · Đang lắp ráp</span>
+          </button>
+          <button type="button" data-sample-order="VA-20261205" class="sample-order-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:border-electric-blue hover:text-light-on-surface font-label text-label-sm tabular-nums transition-colors">
+            <span>#VA-20261205 · Đã giao</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ORDER TRACKING RESULT (12-COLUMN GRID)                              -->
+    <!-- =================================================================== -->
+    <section class="py-gutter-lg lg:py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- LEFT: PROGRESS TIMELINE & ITEMS (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- 1. STATUS & 5-STEP TIMELINE CARD -->
+          <div class="bg-pure-white border border-light-outline-variant rounded-md p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+              <div>
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <h2 id="res-order-id" class="font-headline text-title-lg text-light-on-surface tabular-nums">Đơn hàng #VA-20261223</h2>
+                  <span id="res-status-badge" class="px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-semibold">
+                    Đang giao hàng hỏa tốc 2H
+                  </span>
+                </div>
+                <p id="res-order-meta" class="font-label text-label-sm text-light-on-surface-variant mt-gutter-xs tabular-nums">
+                  Đặt lúc 09:42 · 23/12/2026 · Dự kiến nhận trước 12:30 hôm nay
+                </p>
+              </div>
+              <a href="tel:19006868" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline bg-light-surface text-light-on-surface font-body text-label-md font-semibold hover:border-electric-blue transition-colors shrink-0">
+                <span class="material-symbols-outlined text-title-md text-dark-primary-container" aria-hidden="true">support_agent</span>
+                <span>Gọi hỗ trợ</span>
+              </a>
+            </div>
+
+            <!-- 5-Step Progress Bar -->
+            <div id="tracking-stepper" class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Chronological Activity Log -->
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface">Nhật ký hành trình đơn hàng</h3>
+              <ul id="tracking-logs" class="flex flex-col gap-gutter-sm">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2. ORDER ITEMS LIST CARD -->
+          <div class="bg-pure-white border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-md lg:px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-xs">
+              <h2 class="w-full font-headline text-title-md text-light-on-surface">Sản phẩm trong đơn hàng (<span id="res-item-count" class="tabular-nums">3</span>)</h2>
+              <span class="w-full font-label text-label-sm text-dark-primary-container font-semibold">Đã kiểm tra nguyên seal &amp; kích hoạt bảo hành</span>
+            </div>
+            <div id="res-items-list" class="divide-y divide-light-outline-variant">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: DELIVERY & PAYMENT DETAILS (4 cols) -->
+        <aside aria-label="Thông tin đơn hàng" class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-32">
+
+          <!-- Delivery Info Card -->
+          <div class="bg-pure-white border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface pb-gutter-xs border-b border-light-outline-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-dark-primary-container text-title-lg" aria-hidden="true">local_shipping</span>
+              <span>Thông tin nhận hàng</span>
+            </h2>
+            <div class="flex flex-col gap-gutter-xs font-body text-body-md">
+              <p class="font-semibold text-light-on-surface" id="res-customer">Nguyễn Minh Khang · <span class="tabular-nums">0908 654 321</span></p>
+              <p class="text-light-on-surface-variant" id="res-address">245 Tô Hiến Thành, Phường 13, Quận 10, TP. Hồ Chí Minh</p>
+              <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant flex justify-between gap-gutter-sm font-label text-label-sm">
+                <span class="text-light-on-surface-variant">Đơn vị vận chuyển</span>
+                <span id="res-carrier" class="font-semibold text-light-on-surface">PC Vũ An Express 2H</span>
+              </div>
+              <div class="flex justify-between gap-gutter-sm font-label text-label-sm">
+                <span class="text-light-on-surface-variant">Mã vận đơn</span>
+                <span id="res-waybill" class="font-semibold text-dark-primary-container tabular-nums">VA-EXP-889214</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Summary Card -->
+          <div class="bg-pure-white border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md text-light-on-surface pb-gutter-xs border-b border-light-outline-variant">
+              Chi tiết thanh toán
+            </h2>
+            <div class="flex flex-col gap-gutter-xs font-body text-body-md">
+              <div class="flex justify-between gap-gutter-sm">
+                <span class="text-light-on-surface-variant">Tạm tính</span>
+                <span id="res-subtotal" class="font-semibold text-light-on-surface tabular-nums">45.470.000₫</span>
+              </div>
+              <div class="flex justify-between gap-gutter-sm">
+                <span class="text-light-on-surface-variant">Phí vận chuyển</span>
+                <span class="font-semibold text-dark-primary-container">Miễn phí</span>
+              </div>
+              <div class="flex justify-between gap-gutter-sm">
+                <span class="text-light-on-surface-variant">Phương thức</span>
+                <span id="res-payment-method" class="font-semibold text-light-on-surface">COD khi nhận hàng</span>
+              </div>
+              <div class="flex justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant items-baseline">
+                <span class="font-headline text-title-md text-light-on-surface">Tổng thanh toán</span>
+                <span id="res-total" class="font-headline text-headline-md text-error tabular-nums">45.470.000₫</span>
+              </div>
+            </div>
+
+            <button id="view-warranty-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md border border-light-outline bg-light-surface text-light-on-surface font-body text-label-lg font-semibold hover:border-electric-blue transition-colors inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-dark-primary-container" aria-hidden="true">receipt_long</span>
+              <span>Xem phiếu bảo hành điện tử</span>
+            </button>
+
+            <p id="warranty-feedback" hidden class="p-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm font-semibold text-center">
+              Phiếu bảo hành điện tử đã được gửi về email khang.nguyen@gmail.com
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <script data-stitch-original-script="357ec333370e9a48===../../images/prod_pc_gaming_white.jpg|||e3a1ab88e408be2b===../../images/prod_monitor_lg_27.jpg|||05b4d975d88898ab===../../images/prod_mouse_viper_v3.jpg|||389a7f197e507364===../../images/prod_asus_tuf_f16.jpg|||9b644f715fd70554===../../images/prod_rtx_5070_ti.jpg">
+    (function () {
+      // Mobile Search Suggestions
+      const searchInput = document.getElementById('main-search-input');
+      const searchPanel = document.getElementById('search-suggestions');
+      if (searchInput && searchPanel) {
+        searchInput.addEventListener('focus', () => { searchPanel.hidden = false; });
+        document.addEventListener('click', (e) => {
+          if (!searchInput.contains(e.target) && !searchPanel.contains(e.target)) searchPanel.hidden = true;
+        });
+      }
+
+
+      // Order Tracking Data
+      const ordersDB = {
+        'VA-20261223': {
+          id: '#VA-20261223',
+          statusText: 'Đang giao hàng hỏa tốc 2H',
+          meta: 'Đặt lúc 09:42 · 23/12/2026 · Dự kiến nhận trước 12:30 hôm nay',
+          activeStep: 4,
+          customer: 'Nguyễn Minh Khang · 0908 654 321',
+          address: '245 Tô Hiến Thành, Phường 13, Quận 10, TP. Hồ Chí Minh',
+          carrier: 'PC Vũ An Express 2H',
+          waybill: 'VA-EXP-889214',
+          subtotal: '45.470.000₫',
+          total: '45.470.000₫',
+          payment: 'COD khi nhận hàng',
+          logs: [
+            { time: '11:15 · 23/12', text: 'Shipper PC Vũ An đã nhận kiện hàng từ Showroom Quận 10, đang di chuyển đến địa chỉ nhận.', active: true },
+            { time: '10:35 · 23/12', text: 'Hoàn tất kiểm tra Stress Test FurMark & Cinebench 30 phút, đóng gói chống sốc 3 lớp.', active: false },
+            { time: '10:02 · 23/12', text: 'Kỹ thuật viên hoàn thành lắp ráp PC Glacier White & cài đặt Windows 11 Pro bản quyền.', active: false },
+            { time: '09:42 · 23/12', text: 'Hệ thống tiếp nhận đơn hàng và giữ kho linh kiện chính hãng.', active: false }
+          ],
+          items: [
+            { name: 'PC Gaming Vũ An Glacier White (Ryzen 7 9700X / RTX 5070 Ti)', spec: 'Bảo hành 36 tháng · Cài sẵn Windows 11 Pro', price: '35.490.000₫', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrATuLZoruVwLiiPQM2rMrr271DgQaP9D1NyZsU81ONWrf7x4Z0CpZHR9HVell5movPQ73u-tVcA93ab3QhXjX7ZqPEmW9HzK8z8AxOlpWUvzv8JgQ7ZC--ezHkyKDHGJcfxdfAoQrxTnH8tvea4iSZ2N6XrEK_jIuRXA63UJGyS2K_3LhVzDpuh-GsKaguRkA7953BmEy-0aS3_c8MYI7ZOlJiLbEPyQMuUca_eQAoihu6-zV6PFTPyGNOKxF8' },
+            { name: 'Màn hình LG UltraGear 27GS75Q 27" 2K IPS 180Hz', spec: 'Đổi mới 15 ngày · Đã cân màu tiêu chuẩn', price: '6.490.000₫', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBC_YVaXK2G1kvWK9Lywan_uBJQrv4ADWel_jTpQ_d_21Zm7ozGsUFqUwJep0qVRly8AoN2f8GnEgCLNSUgG_CyQ2uHFULfqTWi3wDXq2ELEffB2rA9KNpectZlxNCoxH6Umzv_qhqQzqYQmVyII8q0l7sQxzAhlV3AiHq30JiVZbJpVd7XGTzaTphtwcIdazO3LZvdWmpKWP08PDYTuoYDOB00FyZh_AorknV3rUFdtvoH2yaykX5k8ltR_A' },
+            { name: 'Chuột không dây Razer Viper V3 Pro Wireless (Đen)', spec: 'Bảo hành 24 tháng · Kèm đầu thu 8000Hz', price: '3.490.000₫', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwn5l4tNw-LUD0mBHkVWs7czvms7LdYuRn5BPO736GCYS6q9-IK3kbrQ_ltPYk0QMnIzVIFh1ir5ZAPLSqPCehmdTZMyZdnBaTAMKcZIg3ru1lWOl6SV4cR9Q2xp0qIm2PrZwdRc7_wo56h2Cnch1fVcgHPVLyEF6IyDsEV-58SBxXZIrDLzNAZi-ihiEuLX8ndw196QXHOONu8w3uF4LpPEbs8iPpeXwbZZd5VP89NxqVds6FuZZKMArJ30U' }
+          ]
+        },
+        'VA-20261218': {
+          id: '#VA-20261218',
+          statusText: 'Đang lắp ráp & Test kỹ thuật',
+          meta: 'Đặt lúc 14:15 · 18/12/2026 · Dự kiến xuất kho trong hôm nay',
+          activeStep: 2,
+          customer: 'Trần Quốc Bảo · 0912 345 678',
+          address: '72 Nguyễn Thị Minh Khai, Phường 6, Quận 3, TP. Hồ Chí Minh',
+          carrier: 'Nhận tại Showroom Q.10',
+          waybill: 'PICKUP-Q10-441',
+          subtotal: '31.490.000₫',
+          total: '31.490.000₫',
+          payment: 'Chuyển khoản VietQR (Đã thanh toán)',
+          logs: [
+            { time: '15:10 · 18/12', text: 'Kỹ thuật viên đang lắp đặt nâng cấp RAM 32GB & SSD 1TB theo yêu cầu.', active: true },
+            { time: '14:15 · 18/12', text: 'Đã xác nhận thanh toán VietQR và xuất kho ASUS TUF Gaming F16.', active: false }
+          ],
+          items: [
+            { name: 'Laptop ASUS TUF Gaming F16 FX607JV (Core i7 / RTX 4060)', spec: 'Nâng cấp 32GB DDR5 · Bảo hành 24 tháng', price: '31.490.000₫', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDd-Z_haj-DJYGefdlIjjRdzgFl2Hf4oZHsu_j2ZlH61IXIoeU4-Ac20JnKxp3PzJYS0w1BFY89H-wod3ZaFDa2ZOzZ-JIk4_mMBRB_xTdUtmmWv_QCIKte5ki6fakMUghXRvtw49tWgXlOprS21L8Gwe5-SQgkck3u5Re7jDyUQYLVbJjsj2eC9_dZWj05jYzlDX9Qo8LrEoXMW-YpN6arqXj-B_3Z4gLf0y413h6BgrF5nu11Wdy5e-wu' }
+          ]
+        },
+        'VA-20261205': {
+          id: '#VA-20261205',
+          statusText: 'Đã giao hàng thành công',
+          meta: 'Đặt lúc 10:05 · 05/12/2026 · Đã bàn giao lúc 11:48 ngày 05/12/2026',
+          activeStep: 5,
+          customer: 'Lê Hoàng Nam · 0987 112 233',
+          address: '15 Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+          carrier: 'PC Vũ An Express 2H',
+          waybill: 'VA-EXP-771902',
+          subtotal: '24.990.000₫',
+          total: '24.990.000₫',
+          payment: 'Thẻ tín dụng (Trả góp 0%)',
+          logs: [
+            { time: '11:48 · 05/12', text: 'Khách hàng đã ký nhận hàng nguyên seal và kích hoạt bảo hành điện tử.', active: true },
+            { time: '10:50 · 05/12', text: 'Đơn hàng rời Showroom Quận 10 để giao hỏa tốc.', active: false },
+            { time: '10:05 · 05/12', text: 'Tiếp nhận đơn hàng và xác nhận trả góp 0% thành công.', active: false }
+          ],
+          items: [
+            { name: 'Card màn hình MSI GeForce RTX 5070 Ti Gaming Trio OC 16GB', spec: 'Chính hãng 36 tháng · Nguyên seal', price: '24.990.000₫', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAAr2gSqbU77Kd04c2nXTiCKMIhwqjnGBusWl_kbSkChnahu9QgV6aoFYwicAqg0h2nQ0JDhqyQ5PW1dv7LUJd0SJ8BZ3llI9riEC7gZNaPJ2qM6MH9Elwh-hJ3j8s_y5h1SM0tHf8rpptUNCbqmezIMiDGhaibuGlPx-2Y9COhc5rxXrrnJNP_Xrkf0pxaurDdlj6RhZW0D0hKK4gbqvbzxEyWrj2rPLafEntcH-JxGc-_-qDiRESVU_g' }
+          ]
+        }
+      };
+
+      const stepLabels = ['Tiếp nhận đơn', 'Lắp ráp & Cài đặt', 'Test kỹ thuật', 'Đang giao hàng', 'Hoàn tất'];
+
+      function renderOrder(codeKey) {
+        const cleanKey = codeKey.replace('#', '').trim().toUpperCase();
+        const data = ordersDB[cleanKey] || ordersDB['VA-20261223'];
+
+        document.getElementById('res-order-id').textContent = 'Đơn hàng ' + data.id;
+        document.getElementById('res-status-badge').textContent = data.statusText;
+        document.getElementById('res-order-meta').textContent = data.meta;
+        document.getElementById('res-customer').textContent = data.customer;
+        document.getElementById('res-address').textContent = data.address;
+        document.getElementById('res-carrier').textContent = data.carrier;
+        document.getElementById('res-waybill').textContent = data.waybill;
+        document.getElementById('res-subtotal').textContent = data.subtotal;
+        document.getElementById('res-total').textContent = data.total;
+        document.getElementById('res-payment-method').textContent = data.payment;
+        document.getElementById('res-item-count').textContent = String(data.items.length);
+
+        const stepperEl = document.getElementById('tracking-stepper');
+        stepperEl.innerHTML = stepLabels.map((label, idx) => {
+          const stepNum = idx + 1;
+          const isDone = stepNum < data.activeStep || data.activeStep === 5;
+          const isCurrent = stepNum === data.activeStep && data.activeStep < 5;
+          const boxClass = isDone
+            ? 'p-gutter-sm rounded bg-light-primary-container/40 border border-electric-blue flex flex-col gap-gutter-xs'
+            : isCurrent
+              ? 'p-gutter-sm rounded bg-electric-blue text-pure-white flex flex-col gap-gutter-xs'
+              : 'p-gutter-sm rounded bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs';
+          const numClass = isDone
+            ? 'font-label text-label-sm font-semibold text-dark-primary-container tabular-nums'
+            : isCurrent
+              ? 'font-label text-label-sm font-semibold text-pure-white tabular-nums'
+              : 'font-label text-label-sm text-light-on-surface-variant tabular-nums';
+          const titleClass = isCurrent
+            ? 'font-body text-label-md font-semibold text-pure-white'
+            : 'font-body text-label-md font-semibold text-light-on-surface';
+
+          return '<div class="' + boxClass + '">' +
+            '<span class="' + numClass + '">Bước ' + stepNum + '</span>' +
+            '<span class="' + titleClass + '">' + label + '</span>' +
+            '</div>';
+        }).join('');
+
+        const logsEl = document.getElementById('tracking-logs');
+        logsEl.innerHTML = data.logs.map((log) => {
+          const dotClass = log.active ? 'bg-electric-blue' : 'bg-light-outline';
+          const textClass = log.active ? 'text-light-on-surface font-semibold' : 'text-light-on-surface-variant';
+          return '<li class="flex items-start gap-gutter-sm">' +
+            '<span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ' + dotClass + '"></span>' +
+            '<div class="flex flex-col sm:flex-row sm:items-baseline gap-gutter-xs sm:gap-gutter-md">' +
+              '<span class="font-label text-label-sm text-dark-primary-container font-semibold tabular-nums shrink-0">' + log.time + '</span>' +
+              '<span class="font-body text-body-md ' + textClass + '">' + log.text + '</span>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+
+        const itemsEl = document.getElementById('res-items-list');
+        itemsEl.innerHTML = data.items.map((item) => {
+          return '<article class="p-gutter-md lg:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">' +
+            '<div class="flex items-start gap-gutter-md min-w-0">' +
+              '<img src="' + item.img + '" alt="' + item.name + '" class="w-16 h-16 rounded border border-light-outline-variant bg-pure-white object-contain p-gutter-xs shrink-0">' +
+              '<div class="min-w-0">' +
+                '<a href="../chi-tiet-san-pham-mobile/TrangChiTietSanPhamMobile.html" class="font-body text-title-md font-semibold text-light-on-surface hover:text-dark-primary-container transition-colors">' + item.name + '</a>' +
+                '<p class="font-label text-label-sm text-light-on-surface-variant mt-gutter-xs">' + item.spec + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between sm:flex-col sm:items-end gap-gutter-xs shrink-0">' +
+              '<span class="font-headline text-title-md text-error tabular-nums">' + item.price + '</span>' +
+              '<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Số lượng: ' + item.qty + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        document.querySelectorAll('.sample-order-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-sample-order') === cleanKey;
+          btn.className = isMatch
+            ? 'sample-order-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-electric-blue text-pure-white font-label text-label-sm font-semibold tabular-nums transition-colors'
+            : 'sample-order-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:border-electric-blue hover:text-light-on-surface font-label text-label-sm tabular-nums transition-colors';
+        });
+      }
+
+      document.getElementById('lookup-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('order-code-input')?.value || 'VA-20261223';
+        renderOrder(val);
+      });
+
+      document.querySelectorAll('.sample-order-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.getAttribute('data-sample-order');
+          document.getElementById('order-code-input').value = '#' + code;
+          renderOrder(code);
+        });
+      });
+
+      document.getElementById('view-warranty-btn')?.addEventListener('click', () => {
+        const fb = document.getElementById('warranty-feedback');
+        if (fb) fb.hidden = false;
+      });
+
+      renderOrder('VA-20261223');
+
+      // Page Top Button
+      document.getElementById("page-top-btn")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      // Animated Mobile Drawer Menu
+      const openMenuBtn = document.getElementById("mobile-menu-open-btn");
+      const closeMenuBtn = document.getElementById("mobile-menu-close-btn");
+      const drawerPanel = document.getElementById("mobile-drawer-panel");
+      const drawerBackdrop = document.getElementById("mobile-drawer-backdrop");
+
+      function openMobileDrawer() {
+        if (!drawerPanel || !drawerBackdrop) return;
+        drawerPanel.classList.remove("translate-x-full");
+        drawerPanel.classList.add("translate-x-0");
+        drawerBackdrop.classList.remove("opacity-0", "pointer-events-none");
+        drawerBackdrop.classList.add("opacity-100", "pointer-events-auto");
+        openMenuBtn?.setAttribute("aria-expanded", "true");
+        document.body.classList.add("overflow-hidden");
+      }
+
+      function closeMobileDrawer() {
+        if (!drawerPanel || !drawerBackdrop) return;
+        drawerPanel.classList.add("translate-x-full");
+        drawerPanel.classList.remove("translate-x-0");
+        drawerBackdrop.classList.add("opacity-0", "pointer-events-none");
+        drawerBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+        openMenuBtn?.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("overflow-hidden");
+      }
+
+      openMenuBtn?.addEventListener("click", openMobileDrawer);
+      closeMenuBtn?.addEventListener("click", closeMobileDrawer);
+      drawerBackdrop?.addEventListener("click", closeMobileDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMobileDrawer();
+      });
+
+      // Smooth Accordion inside Mobile Drawer
+      document.querySelectorAll("[data-mobile-acc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-mobile-acc");
+          const panel = document.querySelector(`[data-mobile-acc-panel="${key}"]`);
+          const icon = btn.querySelector(".material-symbols-outlined");
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+          if (panel) {
+            panel.classList.toggle("grid-rows-[0fr]", isOpen);
+            panel.classList.toggle("grid-rows-[1fr]", !isOpen);
+          }
+          icon?.classList.toggle("rotate-180", !isOpen);
+        });
+      });
+
+
+    })();
+  </script>
+
+
+</body></html>
